@@ -1,6 +1,6 @@
 # Prompt - CSS Framework based on Bootstrap 5
 
-Homepage: [https://prompt.rufusmaiwald.de/](https://prompt.rufusmaiwald.de/)
+Homepage: [https://prompt.rufusmai.com/](https://prompt.rufusmai.com/)
 
 Prompt aims to improve the default look of Bootstrap buttons & inputs
 and makes it look more modern.

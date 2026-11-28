@@ -1,6 +1,6 @@
 name: Docs
 
-# Publishes the documentation to the gh-pages branch (prompt.rufusmaiwald.de) for every release tag
+# Publishes the documentation to the gh-pages branch (prompt.rufusmai.com) for every release tag
 on:
   push:
     tags:
