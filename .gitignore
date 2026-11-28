@@ -4,8 +4,9 @@
 
 # NodeJS
 node_modules/
-public/
+/public/
 docs_dist/
+.stylelintcache
 
 # Folders
 local/

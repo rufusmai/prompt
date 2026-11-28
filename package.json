@@ -1,7 +1,7 @@
 {
     "name": "prompt-css",
-    "description": "A CSS Framework based on Bootstrap 4",
-    "version": "2.0.3",
+    "description": "A CSS Framework based on Bootstrap 5",
+    "version": "3.0.0",
     "keywords": [
         "css",
         "sass",
@@ -14,53 +14,55 @@
     ],
     "homepage": "https://prompt.rufusmaiwald.de/",
     "author": "Rufus Maiwald",
-    "scripts": {
-        "build-docs": "webpack --config webpack.config.prod.js",
-        "build": "npm-run-all css-compile css-prefix css-minify",
-        "css-compile": "node-sass --output-style expanded --source-map true --source-map-contents true --precision 6 scss/prompt.scss -o dist/ --importer node_modules/node-sass-package-importer/dist/cli.js && node-sass --output-style expanded --source-map true --source-map-contents true --precision 6 scss/prompt_dark.scss -o dist/ --importer node_modules/node-sass-package-importer/dist/cli.js",
-        "css-lint": "npm-run-all --continue-on-error --parallel css-lint-*",
-        "css-lint-stylelint": "stylelint \"**/*.{css,scss}\" --cache --cache-location .cache/.stylelintcache",
-        "css-minify": "cleancss --level 1 --format breakWith=lf --source-map --source-map-inline-sources --output dist/prompt.min.css dist/prompt.css && cleancss --level 1 --format breakWith=lf --source-map --source-map-inline-sources --output dist/prompt_dark.min.css dist/prompt_dark.css",
-        "css-prefix": "postcss --replace \"dist/*.css\" \"!dist/*.min.css\"",
-        "lint": "stylelint \"scss/**/*.scss\"",
-        "dev": "webpack-dev-server --config webpack.config.dev.js"
-    },
+    "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/rufusmaiwald/prompt.git"
+        "url": "git+https://github.com/rufusmai/prompt.git"
     },
-    "license": "MIT",
-    "dependencies": {
-        "bootstrap": "^4.4.1"
+    "bugs": {
+        "url": "https://github.com/rufusmai/prompt/issues"
+    },
+    "type": "module",
+    "style": "dist/prompt.css",
+    "sass": "scss/prompt.scss",
+    "files": [
+        "dist",
+        "scss",
+        "CHANGELOG.md"
+    ],
+    "scripts": {
+        "build": "npm run css-compile && npm run css-minify && npm run css-prefix",
+        "css-compile": "sass --load-path=node_modules --style=expanded --embed-sources --quiet-deps --silence-deprecation=import scss/prompt.scss:dist/prompt.css scss/prompt_dark.scss:dist/prompt_dark.css",
+        "css-minify": "sass --load-path=node_modules --style=compressed --embed-sources --quiet-deps --silence-deprecation=import scss/prompt.scss:dist/prompt.min.css scss/prompt_dark.scss:dist/prompt_dark.min.css",
+        "css-prefix": "postcss \"dist/*.css\" --replace --map",
+        "lint": "stylelint \"scss/**/*.scss\"",
+        "dev": "vite",
+        "build-docs": "vite build",
+        "preview-docs": "vite preview"
+    },
+    "browserslist": [
+        ">= 0.5%",
+        "last 2 major versions",
+        "not dead",
+        "Chrome >= 60",
+        "Firefox >= 60",
+        "Firefox ESR",
+        "iOS >= 12",
+        "Safari >= 12",
+        "not Explorer <= 11",
+        "not kaios <= 2.5"
+    ],
+    "peerDependencies": {
+        "bootstrap": "^5.3.0"
     },
     "devDependencies": {
-        "@babel/cli": "^7.10.1",
-        "@babel/core": "^7.10.2",
-        "@babel/preset-env": "^7.10.2",
-        "babel-loader": "^8.1.0",
-        "clean-css": "^4.2.3",
-        "clean-css-cli": "^4.3.0",
-        "clean-webpack-plugin": "^3.0.0",
-        "copy-webpack-plugin": "^6.0.1",
-        "css-loader": "^3.5.3",
-        "cssnano": "^4.1.10",
-        "eslint": "^7.1.0",
-        "eslint-config-airbnb-base": "^14.1.0",
-        "eslint-plugin-import": "^2.20.2",
-        "glob": "^7.1.6",
-        "html-webpack-plugin": "^4.3.0",
-        "node-sass": "^4.14.1",
-        "node-sass-package-importer": "^5.3.2",
-        "npm-run-all": "^4.1.5",
-        "postcss-cli": "^7.1.1",
-        "postcss-loader": "^3.0.0",
-        "sass-loader": "^8.0.2",
-        "style-loader": "^1.2.1",
-        "stylelint": "^13.5.0",
-        "stylelint-config-standard": "^20.0.0",
-        "webpack": "^4.43.0",
-        "webpack-cli": "^3.3.11",
-        "webpack-dev-server": "^3.11.0",
-        "webpack-merge": "^4.2.2"
+        "autoprefixer": "^10.7.1",
+        "bootstrap": "^5.3.9",
+        "postcss": "^8.5.34",
+        "postcss-cli": "^12.0.0",
+        "sass": "^1.108.2",
+        "stylelint": "^18.1.0",
+        "stylelint-config-standard-scss": "^18.0.0",
+        "vite": "^8.4.0"
     }
 }

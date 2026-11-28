@@ -1,193 +1,41 @@
-.navbar.bg-main, .navbar.bg-main-light {
-  .navbar-brand {
-    @if $color-scheme == dark {
-      color: $navbar-light-brand-color;
-    } @else {
-      color: $navbar-dark-brand-color;
-    }
+// Navbars on Prompt's main/inverted backgrounds pick fitting link colors in both color schemes
 
-    @include hover-focus() {
-      @if $color-scheme == dark {
-        color: $navbar-light-brand-hover-color;
-      } @else {
-        color: $navbar-dark-brand-hover-color;
-      }
-    }
-  }
+@mixin prompt-navbar-on-dark-bg {
+  --#{$prefix}navbar-color: #{rgba($white, .55)};
+  --#{$prefix}navbar-hover-color: #{rgba($white, .75)};
+  --#{$prefix}navbar-disabled-color: #{rgba($white, .25)};
+  --#{$prefix}navbar-active-color: #{$white};
+  --#{$prefix}navbar-brand-color: #{$white};
+  --#{$prefix}navbar-brand-hover-color: #{$white};
+  --#{$prefix}navbar-toggler-border-color: #{rgba($white, .1)};
+  --#{$prefix}navbar-toggler-icon-bg: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{rgba($white, .55)}' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>"))};
+}
 
-  .navbar-nav {
-    .nav-link {
-      @if $color-scheme == dark {
-        color: $navbar-light-color;
-      } @else {
-        color: $navbar-dark-color;
-      }
+@mixin prompt-navbar-on-light-bg {
+  --#{$prefix}navbar-color: #{rgba($black, .65)};
+  --#{$prefix}navbar-hover-color: #{rgba($black, .8)};
+  --#{$prefix}navbar-disabled-color: #{rgba($black, .3)};
+  --#{$prefix}navbar-active-color: #{rgba($black, 1)};
+  --#{$prefix}navbar-brand-color: #{rgba($black, 1)};
+  --#{$prefix}navbar-brand-hover-color: #{rgba($black, 1)};
+  --#{$prefix}navbar-toggler-border-color: #{rgba($black, .15)};
+  --#{$prefix}navbar-toggler-icon-bg: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{rgba($black, .75)}' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>"))};
+}
 
-      @include hover-focus() {
-        @if $color-scheme == dark {
-          color: $navbar-light-hover-color;
-        } @else {
-          color: $navbar-dark-hover-color;
-        }
-      }
-
-      &.disabled {
-        @if $color-scheme == dark {
-          color: $navbar-light-disabled-color;
-        } @else {
-          color: $navbar-dark-disabled-color;
-        }
-      }
-    }
-
-    .show > .nav-link,
-    .active > .nav-link,
-    .nav-link.show,
-    .nav-link.active {
-      @if $color-scheme == dark {
-        color: $navbar-light-active-color;
-      } @else {
-        color: $navbar-dark-active-color;
-      }
-    }
-  }
-
-  .navbar-toggler {
-    @if $color-scheme == dark {
-      color: $navbar-light-color;
-      border-color: $navbar-light-toggler-border-color;
-    } @else {
-      color: $navbar-light-color;
-      border-color: $navbar-light-toggler-border-color;
-    }
-  }
-
-  .navbar-toggler-icon {
-    @if $color-scheme == dark {
-      background-image: escape-svg($navbar-light-toggler-icon-bg);
-    } @else {
-      background-image: escape-svg($navbar-dark-toggler-icon-bg);
-    }
-  }
-
-  .navbar-text {
-    @if $color-scheme == dark {
-      color: $navbar-light-color;
-    } @else {
-      color: $navbar-dark-color;
-    }
-
-    a {
-      @if $color-scheme == dark {
-        color: $navbar-light-active-color;
-      } @else {
-        color: $navbar-dark-active-color;
-      }
-
-      @include hover-focus() {
-        @if $color-scheme == dark {
-          color: $navbar-light-active-color;
-        } @else {
-          color: $navbar-dark-active-color;
-        }
-      }
-    }
+.navbar.bg-main,
+.navbar.bg-main-light {
+  @if $color-scheme == dark {
+    @include prompt-navbar-on-light-bg;
+  } @else {
+    @include prompt-navbar-on-dark-bg;
   }
 }
 
-.navbar.bg-inverted, .navbar.bg-inverted-light {
-  .navbar-brand {
-    @if $color-scheme != dark {
-      color: $navbar-light-brand-color;
-    } @else {
-      color: $navbar-dark-brand-color;
-    }
-
-    @include hover-focus() {
-      @if $color-scheme != dark {
-        color: $navbar-light-brand-hover-color;
-      } @else {
-        color: $navbar-dark-brand-hover-color;
-      }
-    }
-  }
-
-  .navbar-nav {
-    .nav-link {
-      @if $color-scheme != dark {
-        color: $navbar-light-color;
-      } @else {
-        color: $navbar-dark-color;
-      }
-
-      @include hover-focus() {
-        @if $color-scheme != dark {
-          color: $navbar-light-hover-color;
-        } @else {
-          color: $navbar-dark-hover-color;
-        }
-      }
-
-      &.disabled {
-        @if $color-scheme != dark {
-          color: $navbar-light-disabled-color;
-        } @else {
-          color: $navbar-dark-disabled-color;
-        }
-      }
-    }
-
-    .show > .nav-link,
-    .active > .nav-link,
-    .nav-link.show,
-    .nav-link.active {
-      @if $color-scheme != dark {
-        color: $navbar-light-active-color;
-      } @else {
-        color: $navbar-dark-active-color;
-      }
-    }
-  }
-
-  .navbar-toggler {
-    @if $color-scheme != dark {
-      color: $navbar-light-color;
-      border-color: $navbar-light-toggler-border-color;
-    } @else {
-      color: $navbar-light-color;
-      border-color: $navbar-light-toggler-border-color;
-    }
-  }
-
-  .navbar-toggler-icon {
-    @if $color-scheme != dark {
-      background-image: escape-svg($navbar-light-toggler-icon-bg);
-    } @else {
-      background-image: escape-svg($navbar-dark-toggler-icon-bg);
-    }
-  }
-
-  .navbar-text {
-    @if $color-scheme != dark {
-      color: $navbar-light-color;
-    } @else {
-      color: $navbar-dark-color;
-    }
-
-    a {
-      @if $color-scheme != dark {
-        color: $navbar-light-active-color;
-      } @else {
-        color: $navbar-dark-active-color;
-      }
-
-      @include hover-focus() {
-        @if $color-scheme != dark {
-          color: $navbar-light-active-color;
-        } @else {
-          color: $navbar-dark-active-color;
-        }
-      }
-    }
+.navbar.bg-inverted,
+.navbar.bg-inverted-light {
+  @if $color-scheme == dark {
+    @include prompt-navbar-on-dark-bg;
+  } @else {
+    @include prompt-navbar-on-light-bg;
   }
 }

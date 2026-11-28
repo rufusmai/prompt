@@ -1,110 +1,97 @@
+@use "sass:color";
+
+// Colored buttons are soft: a tinted background with text in a deeper shade of the same color.
+// Outline buttons are solid. Both keep the parameter names of Bootstrap's mixins so its button loops can call them.
+
+@function prompt-is-neutral($color) {
+  @return $color == $dark or $color == $light or $color == $main or $color == $inverted;
+}
+
+@function prompt-shift($color, $amount) {
+  @if $color-scheme == light {
+    @return color.adjust($color, $lightness: $amount * -1);
+  }
+
+  @return color.adjust($color, $lightness: $amount);
+}
+
 @mixin button-variant(
-  $background-variant,
-  $border,
-  $color: if(
-    ($background-variant != $dark and $background-variant != $light and $background-variant != $main and $background-variant != $inverted),
-    if(($color-scheme == light), darken($background-variant, 20%), lighten($background-variant, 30%)),
-    color-yiq($background-variant)
-  ),
-  $background: if(
-    ($background-variant != $dark and $background-variant != $light and $background-variant != $main and $background-variant != $inverted),
-    if(($color-scheme == light), lighten($background-variant, 37.5%), darken($background-variant, 25%)),
-    $background-variant
-  ),
-  $hover-background: if(
-    ($background-variant != $black and $color-scheme == light),
-    darken($background, 5%),
-    lighten($background, 5%)
-  ),
-  $active-background: if(($color-scheme == light), darken($background, 15%), lighten($background, 15%))
+  $background,
+  $border: null,
+  $color: null,
+  $hover-background: null,
+  $hover-border: null,
+  $hover-color: null,
+  $active-background: null,
+  $active-border: null,
+  $active-color: null,
+  $disabled-background: null,
+  $disabled-border: null,
+  $disabled-color: null
 ) {
-  color: $color;
-  background-color: $background;
+  $variant: $background;
+  $text: color-contrast($variant);
+  $bg: $variant;
 
-  &:hover:not(:disabled):not(.disabled):not(.active):not(:active) {
-    background-color: $hover-background;
-    color: $color;
-  }
-
-  &:focus,
-  &.focus {
-    background-color: $hover-background;
-  }
-
-  // Disabled comes first so active can properly restyle
-  &.disabled,
-  &:disabled {
-    color: rgba($color, 0.5);
-    background-color: $background;
-    // Remove CSS gradients if they're enabled
-    @if $enable-gradients {
-      background-image: none;
+  @if not prompt-is-neutral($variant) {
+    @if $color-scheme == light {
+      $text: color.adjust($variant, $lightness: -20%);
+      $bg: color.adjust($variant, $lightness: 37.5%);
+    } @else {
+      $text: color.adjust($variant, $lightness: 30%);
+      $bg: color.adjust($variant, $lightness: -25%);
     }
   }
 
-  &:not(:disabled):not(.disabled):active,
-  &:not(:disabled):not(.disabled).active,
-  .show > &.dropdown-toggle {
-    color: if(($color-scheme == light), darken($color, 20%), lighten($color, 20%));
-    background-color: $active-background;
-    @if $enable-gradients {
-      background-image: none; // Remove the gradient for the pressed/active state
-    }
+  $hover-bg: color.adjust($bg, $lightness: 5%);
+
+  @if $variant != $black and $color-scheme == light {
+    $hover-bg: color.adjust($bg, $lightness: -5%);
   }
+
+  $active-bg: prompt-shift($bg, 15%);
+  $active-text: prompt-shift($text, 20%);
+
+  --#{$prefix}btn-color: #{$text};
+  --#{$prefix}btn-bg: #{$bg};
+  --#{$prefix}btn-border-color: #{$bg};
+  --#{$prefix}btn-hover-color: #{$text};
+  --#{$prefix}btn-hover-bg: #{$hover-bg};
+  --#{$prefix}btn-hover-border-color: #{$hover-bg};
+  --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($variant)};
+  --#{$prefix}btn-active-color: #{$active-text};
+  --#{$prefix}btn-active-bg: #{$active-bg};
+  --#{$prefix}btn-active-border-color: #{$active-bg};
+  --#{$prefix}btn-active-shadow: #{$btn-active-box-shadow};
+  --#{$prefix}btn-disabled-color: #{rgba($text, .5)};
+  --#{$prefix}btn-disabled-bg: #{$bg};
+  --#{$prefix}btn-disabled-border-color: #{$bg};
 }
 
 @mixin button-outline-variant(
-  $background-variant,
-  $hover-background: if(
-    ($color-scheme == light),
-    lighten($background-variant, 7.5%),
-    darken($background-variant, 7.5%)
-  ),
-  $active-background: if(
-    ($color-scheme == light),
-    darken($background-variant, 2.5%),
-    lighten($background-variant, 2.5%)
-  )
+  $color,
+  $color-hover: null,
+  $active-background: null,
+  $active-border: null,
+  $active-color: null
 ) {
-  color: color-yiq($background-variant);
-  background-color: $background-variant;
+  $text: color-contrast($color);
+  $hover-bg: prompt-shift($color, -7.5%);
+  $active-bg: prompt-shift($color, 2.5%);
 
-  &:hover:not(:disabled):not(.disabled):not(.active):not(:active) {
-    background-color: $hover-background;
-    color: color-yiq($background-variant);
-  }
-
-  &:focus,
-  &.focus {
-    background-color: $hover-background;
-  }
-
-  // Disabled comes first so active can properly restyle
-  &.disabled,
-  &:disabled {
-    color: rgba(color-yiq($background-variant), 0.5);
-    background-color: $background-variant;
-    // Remove CSS gradients if they're enabled
-    @if $enable-gradients {
-      background-image: none;
-    }
-  }
-
-  &:not(:disabled):not(.disabled):active,
-  &:not(:disabled):not(.disabled).active,
-  .show > &.dropdown-toggle {
-    color: color-yiq($background-variant);
-    background-color: $active-background;
-    @if $enable-gradients {
-      background-image: none; // Remove the gradient for the pressed/active state
-    }
-  }
-}
-
-@mixin button-size($padding-y, $padding-x, $font-size, $line-height, $border-radius) {
-  padding: $padding-y $padding-x;
-  @include font-size($font-size);
-  line-height: $line-height;
-  // Manually declare to provide an override to the browser default
-  @include border-radius($border-radius, 0);
+  --#{$prefix}btn-color: #{$text};
+  --#{$prefix}btn-bg: #{$color};
+  --#{$prefix}btn-border-color: #{$color};
+  --#{$prefix}btn-hover-color: #{$text};
+  --#{$prefix}btn-hover-bg: #{$hover-bg};
+  --#{$prefix}btn-hover-border-color: #{$hover-bg};
+  --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($color)};
+  --#{$prefix}btn-active-color: #{$text};
+  --#{$prefix}btn-active-bg: #{$active-bg};
+  --#{$prefix}btn-active-border-color: #{$active-bg};
+  --#{$prefix}btn-active-shadow: #{$btn-active-box-shadow};
+  --#{$prefix}btn-disabled-color: #{rgba($text, .5)};
+  --#{$prefix}btn-disabled-bg: #{$color};
+  --#{$prefix}btn-disabled-border-color: #{$color};
+  --#{$prefix}gradient: none;
 }

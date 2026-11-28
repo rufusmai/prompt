@@ -1,0 +1,17 @@
+@use "sass:color";
+@use "sass:math";
+
+// Prompt picks text colors with the YIQ check Bootstrap 4 used, which keeps light text on
+// mid-tone colors (e.g. white on info and primary). Bootstrap 5's WCAG check would switch those to dark text.
+@function color-contrast($background, $color-contrast-dark: $color-contrast-dark, $color-contrast-light: $color-contrast-light, $min-contrast-ratio: null) {
+  $r: color.channel($background, "red", $space: rgb);
+  $g: color.channel($background, "green", $space: rgb);
+  $b: color.channel($background, "blue", $space: rgb);
+  $yiq: math.div(($r * 299) + ($g * 587) + ($b * 114), 1000);
+
+  @if $yiq >= $yiq-contrasted-threshold {
+    @return $color-contrast-dark;
+  }
+
+  @return $color-contrast-light;
+}

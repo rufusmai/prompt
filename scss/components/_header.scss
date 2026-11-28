@@ -1,10 +1,11 @@
+// Bootstrap 5's media-breakpoint-down() excludes the given breakpoint, hence lg/md for Bootstrap 4's md/sm
 .header-container {
-  @include media-breakpoint-down(md) {
+  @include media-breakpoint-down(lg) {
     margin-top: 6rem;
     margin-bottom: 5rem;
   }
 
-  @include media-breakpoint-down(sm) {
+  @include media-breakpoint-down(md) {
     margin-top: 5rem;
     margin-bottom: 3rem;
   }
@@ -34,7 +35,6 @@
 .header-logo {
   height: 200px;
   width: 200px;
-
   margin-bottom: 30px;
 }
 

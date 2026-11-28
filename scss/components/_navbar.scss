@@ -1,3 +1,6 @@
+// Navbar that stays transparent until the page is scrolled (toggle the .scrolled class),
+// with a server IP badge (.server-badge-group > .input-group) and social icon buttons
+
 .scrolled-dark {
   background-color: transparent !important;
   transition: 200ms ease;
@@ -6,50 +9,40 @@
     background-color: $dark !important;
     box-shadow: $box-shadow;
 
-    > .container, > .container > .navbar-collapse > .navbar-nav {
-      > .server-badge-group > .input-group {
-        > .input-group-prepend > .server-badge-label {
-          background-color: $nav-server-badge-group-prepend-bg !important;
-          transition: 200ms ease;
-        }
-        > .server-badge {
-          background-color: $nav-server-badge-group-bg !important;
-          color: white !important;
-          transition: 200ms ease;
-        }
-        > .input-group-append > .server-badge-icon {
-          background-color: $nav-server-badge-group-bg !important;
-          color: white !important;
-          transition: 200ms ease;
-        }
+    .server-badge-group > .input-group {
+      > .server-badge-label {
+        background-color: $nav-server-badge-group-prepend-bg !important;
       }
-      > .nav-item > .social-iconbar-icon {
+
+      > .server-badge,
+      > .server-badge-icon {
         background-color: $nav-server-badge-group-bg !important;
+        color: $white !important;
       }
+    }
+
+    .nav-item > .social-iconbar-icon {
+      background-color: $nav-server-badge-group-bg !important;
     }
   }
 
-  > .container, > .container > .navbar-collapse > .navbar-nav {
-    > .server-badge-group > .input-group {
-      > .input-group-prepend > .server-badge-label {
-        background-color: $nav-server-badge-group-label-bg !important;
-        transition: 200ms ease;
-      }
-      > .server-badge {
-        background-color: white !important;
-        color: black !important;
-        transition: 200ms ease;
-      }
-      > .input-group-append > .server-badge-icon {
-        background-color: white !important;
-        color: black !important;
-        transition: 200ms ease;
-      }
-    }
-    > .nav-item > .social-iconbar-icon {
-      background-color: transparent !important;
+  .server-badge-group > .input-group {
+    > .server-badge-label {
+      background-color: $nav-server-badge-group-label-bg !important;
       transition: 200ms ease;
     }
+
+    > .server-badge,
+    > .server-badge-icon {
+      background-color: $white !important;
+      color: $black !important;
+      transition: 200ms ease;
+    }
+  }
+
+  .nav-item > .social-iconbar-icon {
+    background-color: transparent !important;
+    transition: 200ms ease;
   }
 }
 
@@ -78,7 +71,6 @@
 
 .server-badge {
   background-color: $nav-server-badge-group-bg !important;
-
   height: 39px;
   border: none;
   outline: none;
@@ -90,7 +82,6 @@
 
 .server-badge-icon {
   background-color: $nav-server-badge-group-bg !important;
-
   padding-left: 2px;
   cursor: pointer !important;
 }

@@ -1,4 +1,4 @@
-//Placeholders
+// Placeholders
 $placeholder-max-width: 30rem !default;
 
 $placeholder-line-margin: .85rem !default;
@@ -6,9 +6,7 @@ $placeholder-header-line-height: 1.2rem !default;
 $placeholder-line-height: 1.2rem !default;
 $placeholder-paragraph-line-height: $placeholder-line-height !default;
 
-$placeholder-spacing: 1.5rem !default;
-
-$placeholder-animation-interval: 0.15s !default;
+$placeholder-animation-interval: .15s !default;
 
 $consecutive-placeholder-spacing: 2rem !default;
 
@@ -33,7 +31,7 @@ $placeholder-loading-gradient: linear-gradient(to right,
   $gray-200 0%,
   $gray-300 15%,
   $gray-200 30%
-);
+) !default;
 
 $placeholder-line-one-outdent: $placeholder-full-line-outdent !default;
 $placeholder-line-two-outdent: $placeholder-medium-line-outdent !default;

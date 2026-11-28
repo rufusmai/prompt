@@ -1,29 +1,33 @@
-if (process.env.NODE_ENV !== 'production') {
-    import('./dev.js')
-} else {
-    const getUrlByTheme = theme => theme === 'light' ? '/dist/prompt.min.css' : '/dist/prompt_dark.min.css'
+import { Popover, Tooltip } from 'bootstrap'
+import lightTheme from '../../scss/prompt.scss?inline'
+import darkTheme from '../../scss/prompt_dark.scss?inline'
 
-    const link = document.createElement('link')
-    var theme = localStorage.getItem('theme') != null
-        ? (
-            localStorage.getItem('theme') === 'light'
-                ? 'light'
-                : 'dark'
-        )
-        : (
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
-        )
-    link.href = getUrlByTheme(theme)
-    link.rel = "stylesheet"
+const themes = { light: lightTheme, dark: darkTheme }
 
-    document.getElementsByTagName('head')[0].appendChild(link);
-    localStorage.setItem('theme', theme)
-
-    document.addEventListener('toggletheme', () => {
-        theme = theme === 'light' ? 'dark' : 'light'
-        link.setAttribute('href', getUrlByTheme(theme))
-        localStorage.setItem('theme', theme)
-    })
+const preferredTheme = () => {
+    const stored = localStorage.getItem('theme')
+    if (stored === 'light' || stored === 'dark') {
+        return stored
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
+
+const style = document.createElement('style')
+document.head.appendChild(style)
+
+let theme = preferredTheme()
+const applyTheme = () => {
+    style.textContent = themes[theme]
+    localStorage.setItem('theme', theme)
+}
+applyTheme()
+
+document.addEventListener('toggletheme', () => {
+    theme = theme === 'light' ? 'dark' : 'light'
+    applyTheme()
+})
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new Tooltip(el))
+    document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => new Popover(el))
+})

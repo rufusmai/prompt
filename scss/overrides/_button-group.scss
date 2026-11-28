@@ -1,5 +1,6 @@
 .btn-group,
 .btn-group-vertical {
   @include transition($btn-transition);
+
   border-radius: $border-radius;
 }

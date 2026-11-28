@@ -1,6 +1,6 @@
 {
     "name": "rufusmaiwald/prompt",
-    "description": "A CSS Framework based on Bootstrap 4",
+    "description": "A CSS Framework based on Bootstrap 5",
     "keywords": [
         "css",
         "js",
@@ -20,7 +20,10 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/rufusmaiwald/prompt/issues"
+        "issues": "https://github.com/rufusmai/prompt/issues"
     },
-    "license": "MIT"
+    "license": "MIT",
+    "require": {
+        "twbs/bootstrap": "^5.3"
+    }
 }

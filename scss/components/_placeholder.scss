@@ -24,6 +24,7 @@
   0% {
     background-position: -$placeholder-loading-gradient-width 0
   }
+
   100% {
     background-position: $placeholder-loading-gradient-width 0
   }
@@ -32,24 +33,28 @@
 .placeholder + .placeholder {
   margin-top: $consecutive-placeholder-spacing;
 }
+
 .placeholder + .placeholder {
   animation-delay: $placeholder-animation-interval;
 }
+
 .placeholder + .placeholder + .placeholder {
   animation-delay: ($placeholder-animation-interval * 2);
 }
+
 .placeholder + .placeholder + .placeholder + .placeholder {
   animation-delay: ($placeholder-animation-interval * 3);
 }
+
 .placeholder + .placeholder + .placeholder + .placeholder + .placeholder {
   animation-delay: ($placeholder-animation-interval * 4);
 }
 
 .placeholder,
-.placeholder > :before,
-.placeholder .image.header:after,
+.placeholder > ::before,
+.placeholder .image.header::after,
 .placeholder .line,
-.placeholder .line:after {
+.placeholder .line::after {
   background-color: $inverted;
 }
 
@@ -67,12 +72,15 @@
 .placeholder .square.image:not(.header) {
   height: 0;
   overflow: hidden;
+
   /* 1/1 aspect ratio */
   padding-top: 100%;
 }
+
 .placeholder .rectangular.image:not(.header) {
   height: 0;
   overflow: hidden;
+
   /* 4/3 aspect ratio */
   padding-top: 75%;
 }
@@ -83,17 +91,20 @@
   position: relative;
   height: $placeholder-line-margin;
 }
-.placeholder .line:before,
-.placeholder .line:after {
+
+.placeholder .line::before,
+.placeholder .line::after {
   top: 100%;
   position: absolute;
   content: '';
   background-color: inherit;
 }
-.placeholder .line:before {
+
+.placeholder .line::before {
   left: 0;
 }
-.placeholder .line:after {
+
+.placeholder .line::after {
   right: 0;
 }
 
@@ -101,10 +112,12 @@
 .placeholder .line {
   margin-bottom: $placeholder-line-height;
 }
-.placeholder .line:before,
-.placeholder .line:after {
+
+.placeholder .line::before,
+.placeholder .line::after {
   height: $placeholder-line-height;
 }
+
 .placeholder .line:not(:first-child) {
   margin-top: $placeholder-line-height;
 }
@@ -116,37 +129,45 @@
 }
 
 /* Line Outdent */
-.placeholder .line:nth-child(1):after {
+.placeholder .line:nth-child(1)::after {
   width: $placeholder-line-one-outdent;
 }
-.placeholder .line:nth-child(2):after {
+
+.placeholder .line:nth-child(2)::after {
   width: $placeholder-line-two-outdent;
 }
-.placeholder .line:nth-child(3):after {
+
+.placeholder .line:nth-child(3)::after {
   width: $placeholder-line-three-outdent;
 }
-.placeholder .line:nth-child(4):after {
+
+.placeholder .line:nth-child(4)::after {
   width: $placeholder-line-four-outdent;
 }
-.placeholder .line:nth-child(5):after {
+
+.placeholder .line:nth-child(5)::after {
   width: $placeholder-line-five-outdent;
 }
 
-/* Header Line 1 & 2*/
+/* Header Line 1 & 2 */
 .placeholder .header .line {
   margin-bottom: $placeholder-header-line-height;
 }
-.placeholder .header .line:before,
-.placeholder .header .line:after {
+
+.placeholder .header .line::before,
+.placeholder .header .line::after {
   height: $placeholder-header-line-height;
 }
+
 .placeholder .header .line:not(:first-child) {
   margin-top: $placeholder-header-line-height;
 }
-.placeholder .header .line:after {
+
+.placeholder .header .line::after {
   width: $placeholder-header-line-one-outdent;
 }
-.placeholder .header .line:nth-child(2):after {
+
+.placeholder .header .line:nth-child(2)::after {
   width: $placeholder-header-line-two-outdent;
 }
 
@@ -154,7 +175,8 @@
 .placeholder .image.header .line {
   margin-left: $placeholder-image-width;
 }
-.placeholder .image.header .line:before {
+
+.placeholder .image.header .line::before {
   width: $placeholder-image-text-indent;
 }
 
@@ -164,9 +186,10 @@
 .placeholder .header .line:first-child {
   height: 0.01px;
 }
-.placeholder .image:not(:first-child):before,
-.placeholder .paragraph:not(:first-child):before,
-.placeholder .header:not(:first-child):before {
+
+.placeholder .image:not(:first-child)::before,
+.placeholder .paragraph:not(:first-child)::before,
+.placeholder .header:not(:first-child)::before {
   height: $placeholder-spacing;
   content: '';
   display: block;
@@ -177,25 +200,30 @@
 *******************************/
 
 
-/*-------------------
+/* -------------------
         Sizes
---------------------*/
+-------------------- */
 
-.placeholder .full.line.line.line:after {
+.placeholder .full.line.line.line::after {
   width: $placeholder-full-line-outdent;
 }
-.placeholder .very.long.line.line.line:after {
+
+.placeholder .very.long.line.line.line::after {
   width: $placeholder-very-long-line-outdent;
 }
-.placeholder .long.line.line.line:after {
+
+.placeholder .long.line.line.line::after {
   width: $placeholder-long-line-outdent;
 }
-.placeholder .medium.line.line.line:after {
+
+.placeholder .medium.line.line.line::after {
   width: $placeholder-medium-line-outdent;
 }
-.placeholder .short.line.line.line:after {
+
+.placeholder .short.line.line.line::after {
   width: $placeholder-short-line-outdent;
 }
-.placeholder .very.short.line.line.line:after {
+
+.placeholder .very.short.line.line.line::after {
   width: $placeholder-very-short-line-outdent;
 }

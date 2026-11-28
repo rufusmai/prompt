@@ -1,85 +1,53 @@
 $font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;
 
+// Prompt builds a separate stylesheet per color scheme (prompt.css / prompt_dark.css)
+$enable-dark-mode: false !default;
+
+// Text on colored backgrounds (see overrides/_functions.scss)
+$yiq-contrasted-threshold: 150 !default;
+$color-contrast-light:     $white !default;
+
+$link-decoration:       none !default;
 $link-hover-decoration: none !default;
 
-$border-radius: .5rem !default;
-$border-radius-lg: .6rem !default;
+$border-width:     2px !default;
+$border-radius:    .5rem !default;
 $border-radius-sm: .4rem !default;
+$border-radius-lg: .6rem !default;
+$border-color-translucent: rgba($main, .175) !default;
 
-$input-btn-padding-y: .5em !default;
-$input-btn-padding-x: 1.25rem !default;
+$input-btn-padding-y: .375rem !default;
+$input-btn-padding-x: .75rem !default;
 
-$border-width: 2px !default;
+$btn-padding-y:    .4rem !default;
+$btn-padding-x:    .9rem !default;
+$btn-font-weight:  bold !default;
 $btn-border-width: 0 !default;
 
-$btn-padding-y: .4rem !default;
-$btn-padding-x: .9rem !default;
-$btn-font-weight: bold !default;
-
-$input-btn-padding-y: .375rem;
-$input-btn-padding-x: .75rem;
-
-$input-padding-y: $input-btn-padding-y !default;
-$input-padding-x: $input-btn-padding-x !default;
-
-$custom-select-padding-y: $input-padding-y !default;
-$custom-select-padding-x: $input-padding-x !default;
-$custom-select-indicator-padding: 1rem !default;
-$custom-select-feedback-icon-padding-right: add(1rem * .75, (2 * $custom-select-padding-y * .75) + $custom-select-padding-x + $custom-select-indicator-padding) !default;
-
-$custom-checkbox-indicator-border-radius: .25rem !default;
+$form-select-indicator-padding: 1.75rem !default;
 
 $box-shadow-sm: 0 .125rem .25rem rgba($main, .075) !default;
-$box-shadow: 0 .5rem 1rem rgba($black, .15) !default;
+$box-shadow:    0 .5rem 1rem rgba($black, .15) !default;
 $box-shadow-lg: 0 1rem 3rem rgba($main, .175) !default;
 
-$component-active-color: $white;
-
-$table-accent-bg: rgba($main, .05) !default;
-$table-hover-bg: rgba($main, .075) !default;
-$table-dark-accent-bg: rgba($inverted, .05) !default;
-$table-dark-hover-bg: rgba($inverted, .075) !default;
-$table-dark-color: $main;
-
-$custom-range-track-box-shadow: inset 0 .25rem .25rem rgba($inverted, .1) !default;
-$custom-range-thumb-box-shadow: 0 .1rem .25rem rgba($inverted, .1) !default;
-
-$dropdown-bg: $inverted !default;
-$dropdown-border-color: rgba($main, .15) !default;
-
-$pagination-bg: $inverted !default;
-$pagination-disabled-bg: $inverted !default;
+$component-active-color: $white !default;
 
 $card-border-color: rgba($main, .125) !default;
-$card-cap-bg: rgba($main, .03) !default;
-$card-bg: $inverted !default;
+$card-cap-bg:       rgba($main, .03) !default;
 
-$tooltip-color: $inverted !default;
-$tooltip-bg: $main !default;
+$list-group-border-color: rgba($main, .125) !default;
+$dropdown-border-color:   rgba($main, .15) !default;
+$popover-border-color:    rgba($main, .2) !default;
 
-$popover-border-color: rgba($main, .2) !default;
-$popover-box-shadow: 0 .25rem .5rem rgba($main, .2) !default;
-
-$toast-background-color: rgba($inverted, .85) !default;
-$toast-border-color: rgba($main, .1) !default;
-$toast-box-shadow: 0 .25rem .75rem rgba($main, .1) !default;
-$toast-header-background-color: rgba($inverted, .85) !default;
+$toast-border-color:        rgba($main, .1) !default;
 $toast-header-border-color: rgba($main, .05) !default;
 
-$modal-content-bg: $inverted !default;
-$modal-content-border-color: rgba($main, .2) !default;
-$modal-content-box-shadow-xs: 0 .25rem .5rem rgba($main, .5) !default;
-$modal-content-box-shadow-sm-up: 0 .5rem 1rem rgba($main, .5) !default;
+$pagination-disabled-bg: $inverted !default;
 
-$progress-box-shadow: inset 0 .1rem .1rem rgba($main, .1) !default;
+$modal-content-border-color: rgba($main, .2) !default;
+
 $progress-bar-color: $inverted !default;
 
-$list-group-bg: $inverted !default;
-$list-group-border-color: rgba($main, .125) !default;
-
-$thumbnail-box-shadow: 0 1px 2px rgba($main, .075) !default;
-$close-color: $main !default;
-$close-text-shadow: 0 1px 0 $inverted !default;
+$btn-close-color: $main !default;
 
 $code-color: #b58c8a !default;
-$kbd-color: $inverted !default;

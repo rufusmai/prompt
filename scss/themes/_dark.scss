@@ -1,5 +1,9 @@
+@use "sass:color";
+@use "sass:map";
+
 $color-scheme: dark;
 
+// The gray scale is inverted so that Bootstrap's light components turn dark
 $white:    #fff !default;
 $gray-900: #f8f9fa !default;
 $gray-800: #e9ecef !default;
@@ -16,8 +20,7 @@ $main: $white;
 $inverted: $black;
 
 $grays: () !default;
-// stylelint-disable-next-line scss/dollar-variable-default
-$grays: map-merge(
+$grays: map.merge(
   (
     "100": $gray-900,
     "200": $gray-800,
@@ -32,52 +35,52 @@ $grays: map-merge(
   $grays
 );
 
-$blue: #1e88e5 !default;
+$blue:   #1e88e5 !default;
 $indigo: #3949ab !default;
 $purple: #8e24aa !default;
-$pink: #d81b60 !default;
-$red: #e53935 !default;
+$pink:   #d81b60 !default;
+$red:    #e53935 !default;
 $orange: #fb8c00 !default;
 $yellow: #fbc02d !default;
-$green: #43a047 !default;
-$teal: #00897b !default;
-$cyan: #02bdd4 !default;
+$green:  #43a047 !default;
+$teal:   #00897b !default;
+$cyan:   #02bdd4 !default;
 
 $colors: () !default;
-// stylelint-disable-next-line scss/dollar-variable-default
-$colors: map-merge(
+$colors: map.merge(
   (
-    "blue":       $blue,
-    "indigo":     $indigo,
-    "purple":     $purple,
-    "pink":       $pink,
-    "red":        $red,
-    "orange":     $orange,
-    "yellow":     $yellow,
-    "green":      $green,
-    "teal":       $teal,
-    "cyan":       $cyan,
-    "white":      $white,
-    "gray":       $gray-400,
-    "gray-dark":  $gray-200
+    "blue":      $blue,
+    "indigo":    $indigo,
+    "purple":    $purple,
+    "pink":      $pink,
+    "red":       $red,
+    "orange":    $orange,
+    "yellow":    $yellow,
+    "green":     $green,
+    "teal":      $teal,
+    "cyan":      $cyan,
+    "black":     $black,
+    "white":     $white,
+    "gray":      $gray-400,
+    "gray-dark": $gray-200
   ),
   $colors
 );
 
-$primary:         $blue !default;
-$secondary:       $gray-400 !default;
-$success:         $green !default;
-$info:            $cyan !default;
-$warning:         $yellow !default;
-$danger:          $red !default;
-$light:           $gray-800 !default;
-$dark:            $gray-100 !default;
-$inverted-light:  $dark !default;
-$main-light:      $light !default;
+$primary:        $blue !default;
+$secondary:      $gray-400 !default;
+$success:        $green !default;
+$info:           $cyan !default;
+$warning:        $yellow !default;
+$danger:         $red !default;
+$light:          $gray-800 !default;
+$dark:           $gray-100 !default;
+$inverted-light: $dark !default;
+$main-light:     $light !default;
 
+// Add your own theme colors by defining $theme-colors before importing Prompt
 $theme-colors: () !default;
-// stylelint-disable-next-line scss/dollar-variable-default
-$theme-colors: map-merge(
+$theme-colors: map.merge(
   (
     "primary":        $primary,
     "secondary":      $secondary,
@@ -95,35 +98,64 @@ $theme-colors: map-merge(
   $theme-colors
 );
 
-$body-bg: $inverted;
-$body-color: $main-light;
+$body-bg:             $inverted !default;
+$body-color:          $main-light !default;
+$body-emphasis-color: $main !default;
 
-$yiq-text-dark: $gray-100 !default;
+$color-contrast-dark: $gray-100 !default;
 
-$link-color: theme-color("primary") !default;
-$link-hover-color: lighten($link-color, 15%) !default;
+$link-color:       $primary !default;
+$link-hover-color: color.adjust($link-color, $lightness: 15%) !default;
 
-$table-dark-bg: $gray-200 !default;
-$table-dark-border-color: darken($table-dark-bg, 7.5%) !default;
-$table-bg-level: 9 !default;
-$table-border-level: 6 !default;
+$component-active-bg:      $primary !default;
+$input-focus-border-color: color.adjust($component-active-bg, $lightness: -25%) !default;
 
-$component-active-bg: theme-color("primary") !default;
+// Subtle backgrounds, borders and emphasized text for alerts, list groups etc.
+// (Bootstrap 5's own dark mode values)
+$primary-text-emphasis:   tint-color($primary, 40%) !default;
+$secondary-text-emphasis: tint-color($secondary, 40%) !default;
+$success-text-emphasis:   tint-color($success, 40%) !default;
+$info-text-emphasis:      tint-color($info, 40%) !default;
+$warning-text-emphasis:   tint-color($warning, 40%) !default;
+$danger-text-emphasis:    tint-color($danger, 40%) !default;
+$light-text-emphasis:     #f8f9fa !default;
+$dark-text-emphasis:      #dee2e6 !default;
 
-$input-bg: $inverted !default;
-$input-focus-border-color: darken($component-active-bg, 25%) !default;
-$custom-control-indicator-active-bg: darken($component-active-bg, 35%) !default;
+$primary-bg-subtle:   shade-color($primary, 80%) !default;
+$secondary-bg-subtle: shade-color($secondary, 80%) !default;
+$success-bg-subtle:   shade-color($success, 80%) !default;
+$info-bg-subtle:      shade-color($info, 80%) !default;
+$warning-bg-subtle:   shade-color($warning, 80%) !default;
+$danger-bg-subtle:    shade-color($danger, 80%) !default;
+$light-bg-subtle:     #343a40 !default;
+$dark-bg-subtle:      #1a1d20 !default;
 
-$alert-bg-level: 10 !default;
-$alert-border-level: 9 !default;
-$alert-color-level: -8 !default;
+$primary-border-subtle:   shade-color($primary, 40%) !default;
+$secondary-border-subtle: shade-color($secondary, 40%) !default;
+$success-border-subtle:   shade-color($success, 40%) !default;
+$info-border-subtle:      shade-color($info, 40%) !default;
+$warning-border-subtle:   shade-color($warning, 40%) !default;
+$danger-border-subtle:    shade-color($danger, 40%) !default;
+$light-border-subtle:     #495057 !default;
+$dark-border-subtle:      #343a40 !default;
 
-$popover-bg: $inverted !default;
-$popover-header-bg: lighten($popover-bg, 3%) !default;
+$table-bg-scale: 80% !default;
+$table-variants: (
+  "primary":   shift-color($primary, $table-bg-scale),
+  "secondary": shift-color($secondary, $table-bg-scale),
+  "success":   shift-color($success, $table-bg-scale),
+  "info":      shift-color($info, $table-bg-scale),
+  "warning":   shift-color($warning, $table-bg-scale),
+  "danger":    shift-color($danger, $table-bg-scale),
+  "light":     shift-color($light, $table-bg-scale),
+  "dark":      $dark,
+) !default;
+$mark-bg:        shade-color($yellow, 60%) !default;
+$form-switch-color: rgba($main, .25) !default;
 
-$nav-server-badge-group-prepend-bg: $gray-400;
-$nav-server-badge-group-bg: $gray-300;
-$nav-server-badge-group-label-bg: $gray-800;
+$nav-server-badge-group-prepend-bg: $gray-400 !default;
+$nav-server-badge-group-bg:         $gray-300 !default;
+$nav-server-badge-group-label-bg:   $gray-800 !default;
 
-$nav-social-icon-bg: $gray-300;
-$nav-social-icon-color-hover: $gray-700;
+$nav-social-icon-bg:          $gray-300 !default;
+$nav-social-icon-color-hover: $gray-700 !default;
